@@ -5,7 +5,7 @@ This implementation tries to improve on the speed and stability of `gambit-logit
 
 a representative slate of 22 distributions from GAMUT for six-player five-action games is shown below.
 
-<img width="834" height="519" alt="gamut" src="https://github.com/user-attachments/assets/7839056d-2764-4e07-a0ed-37bbe4900e44" />
+<img width="834" height="518" alt="gamutbenchmarkf959c97" src="https://github.com/user-attachments/assets/361ac90a-b90b-4eca-b355-92cb75f5d31d" />
 
 Note that this is not a direct port of `gambit-logit`. The path following algorithm, as well as the profile encoding is different. Compare the path tracing behavior on the game of Bach or Stravinsky:
 
