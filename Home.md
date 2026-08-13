@@ -9,6 +9,16 @@ The derivative with respect to the probability that player $q$ plays action $j$ 
 
 $$\frac{\partial U_p^i}{\partial \pi_q^j}=\mathbf 1_{{p\neq q}} \sum_{a_{-(p,q)}} u_p(i,j,a_{-(p,q)}) \prod_{r\neq p,q}\pi_r^{a_r}$$
 
+## Continuation
+
+A logit equilibrium parametrized by precision $t$ satisfies
+
+$$
+\pi_p^i = \frac{\exp(tU_p^i(\pi_{-p}))}{\sum_j \exp(tU_p^j(\pi_{-p}))}
+$$
+
+The algorithm starts with a uniform profile at $t=0$ and tracks the solution path towards infinity.
+
 ## Residual
 For $i < D_p$
 
