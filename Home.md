@@ -26,7 +26,7 @@ $$F_p^i(\mu, t) = \mu_p^i - t(U_p^i(\pi_{-i}) - U_p^{D_p}(\pi_{-i}))$$
 
 ## Predictor
 
-The tangent $d\pi, dt$ is obtained from
+The tangent $d\mu, dt$ is obtained from
 
 
 $$\begin{bmatrix}
@@ -44,7 +44,7 @@ dt
 
 giving the prediction
 
-$$\hat{\mu} = \mu + ds d\pi; \hat{t} = t + ds dt$$ 
+$$\hat{\mu} = \mu + ds d\mu; \hat{t} = t + ds dt$$ 
 
 ## Corrector
 
