@@ -34,26 +34,55 @@ $$ \frac{\partial F_p^i}{\partial t} = U_p^{D_p}-U_p^i. $$
 
 Using previous tangents $d\mu_\text{last}$ and $dt_\text{last}$ as a guide, the current tangent $(d\mu, dt)$ is obtained from
 
-$$\begin{bmatrix} F_\mu & F_t\\ d\mu_\text{last}' & dt_\text{last} \end{bmatrix} \begin{bmatrix} d\mu\\ dt \end{bmatrix}= \begin{bmatrix} 0\\ 1 \end{bmatrix}$$
+$$\begin{bmatrix}
+F_\mu & F_t\\
+d\mu_\text{last}' & dt_\text{last}
+\end{bmatrix}
+\begin{bmatrix}
+d\mu\\
+dt \end{bmatrix}=\begin{bmatrix} 0\\
+1 \end{bmatrix}$$
 
 giving the Euler prediction for a step size $\Delta s$ of
 
-$$\begin{aligned} \hat{\mu} &= \mu + d\mu\Delta s \\ \hat{t} &= t + dt\Delta s \end{aligned}$$
+$$\hat{\mu} = \mu + d\mu\Delta s$$
+
+and
+
+$$\hat{t} = t + dt\Delta s$$
 
 ## Pseudo-Arclength Constraint
 
-Given the prediction $(\hat{\mu}, \hat{t})$, the arclength constraint is
+Given the prediction 
+
+$$(\hat\mu, \hat{t})$$
+
+the arclength constraint is
 
 $$ g(\mu,t) = (\mu-\hat{\mu})'d\mu + (t - \hat{t})dt = 0 $$
 
 with the partial derivatives
 
+$$g_\mu = d\mu'$$
 
-$$\begin{aligned} g_\mu &= d\mu'\\ g_t &= dt \end{aligned}$$
+and
+
+$$g_t = dt$$
 
 ## Corrector
 
-The newton corrections $\mu \gets \mu + \Delta\mu$, $t \gets t + \Delta t$ are given by
+The newton corrections 
 
-$$\begin{bmatrix} F_\mu & F_t\\ g_\mu & g_t \end{bmatrix} \begin{bmatrix} \Delta \mu\\ \Delta t \end{bmatrix}= \begin{bmatrix} F\\ g \end{bmatrix}$$
+$$\mu \gets \mu + \Delta\mu$$
+
+and 
+
+$$t \gets t + \Delta t$$ 
+
+are given by
+
+$$\begin{bmatrix} F_\mu & F_t\\
+g_\mu & g_t \end{bmatrix} \begin{bmatrix} \Delta \mu\\
+\Delta t \end{bmatrix}= \begin{bmatrix} F\\
+g \end{bmatrix}$$
 
