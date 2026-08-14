@@ -53,11 +53,7 @@ $$\hat{t} = t + dt\Delta s$$
 
 ## Pseudo-Arclength Constraint
 
-Given the prediction 
-
-$$(\hat\mu, \hat{t})$$
-
-the arclength constraint is
+The predictions and their tangents define the arclength constraint
 
 $$ g(\mu,t) = (\mu-\hat{\mu})'d\mu + (t - \hat{t})dt = 0 $$
 
