@@ -1,11 +1,7 @@
 
-This implementation tries to improve on the speed and stability of `gambit-logit`. On randomly-generated (normally-distributed) five-player general-sum games with up to seven actions per player, the speedup can be significant:
+This implementation tries to improve on the speed and stability of `gambit-logit`. A representative slate of 22 distributions from GAMUT for six-player five-action games is shown below.
 
-<img width="480" height="400" alt="speedup" src="https://github.com/user-attachments/assets/ad6761cd-44e4-4fff-8dc0-7cc821a3dda2" />
-
-a representative slate of 22 distributions from GAMUT for six-player five-action games is shown below.
-
-<img width="834" height="518" alt="gamutbenchmarkf959c97" src="https://github.com/user-attachments/assets/361ac90a-b90b-4eca-b355-92cb75f5d31d" />
+<img width="806" height="537" alt="Xeon Gold 6146 Single-thread race-to-lambda" src="https://github.com/user-attachments/assets/c07ed6d5-8798-440a-9537-5c4ed947ef28" />
 
 Note that this is not a direct port of `gambit-logit`. The path following algorithm, as well as the profile encoding is different. Compare the path tracing behavior on the game of Bach or Stravinsky:
 
