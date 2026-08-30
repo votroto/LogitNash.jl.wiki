@@ -20,23 +20,23 @@ The algorithm starts with a uniform profile at $\lambda=0$ and tracks the soluti
 
 For the sake of numerics, we track the principal branch in logspace variables.
 
-For every player, choose action $D_p$ as reference, and let $\mu_p^i$ be the reduced log-ratio coordinate corresponding to $\pi_p^i$. Similarly let $t = \log(\lambda + 1)$.
+For every player, choose action $R_p$ as reference, and let $\mu_p^i$ be the reduced log-ratio coordinate corresponding to $\pi_p^i$. Similarly let $t = \log(\lambda + 1)$. The reference action should be periodically updated to $\text{argmax}_i \mu_p^i$.
 
 ## Residual
-For $i < D_p$
+For $i \neq R_p$
 
-$$F_p^i(\mu, \lambda) = \mu_p^i - \lambda(U_p^i(\pi_{-p}) - U_p^{D_p}(\pi_{-p}))$$
+$$F_p^i(\mu, \lambda) = \mu_p^i - \lambda(U_p^i(\pi_{-p}) - U_p^{R_p}(\pi_{-p}))$$
 
 and its partial derivatives wrt. $\mu$ are
 
 ```math
-\frac{\partial F_p^i}{\partial\mu_q^j} = -\lambda\pi_q^j \left[ \left( \frac{\partial U_p^i}{\partial\pi_q^j} - \frac{\partial U_p^{D_p}}{\partial\pi_q^j} \right) - \sum_{k=1}^{D_q} \left( \frac{\partial U_p^i}{\partial\pi_q^k} - \frac{\partial U_p^{D_p}}{\partial\pi_q^k} \right)\pi_q^k \right]
+\frac{\partial F_p^i}{\partial\mu_q^j} = -\lambda\pi_q^j \left[ \left( \frac{\partial U_p^i}{\partial\pi_q^j} - \frac{\partial U_p^{R_p}}{\partial\pi_q^j} \right) - \sum_{k=1}^{D_q} \left( \frac{\partial U_p^i}{\partial\pi_q^k} - \frac{\partial U_p^{R_p}}{\partial\pi_q^k} \right)\pi_q^k \right]
 ```
 
 when $p\neq q$, or the identity matrix otherwise; while wrt. $t$ the formula is
 
 ```math
-\frac{\partial F_p^i}{\partial t} = (1+\lambda)\left(U_p^{D_p}-U_p^i\right).
+\frac{\partial F_p^i}{\partial t} = (1+\lambda)\left(U_p^{R_p}-U_p^i\right).
 ```
 
 ## Predictor
