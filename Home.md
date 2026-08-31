@@ -58,7 +58,7 @@ After normalization, the Euler prediction for a step size $\Delta s$ is
 Given the prediction ($\hat{\mu}$, $\hat{t}$), the arclength constraint is
 
 ```math
-g(\mu,t) = (\mu-\hat{\mu})'d\mu + (t - \hat{t})dt = 0
+g(\mu,t) = (\mu-\hat{\mu})'\hat{d\mu} + (t - \hat{t})\hat{dt} = 0
 ```
 
 with the partial derivatives
