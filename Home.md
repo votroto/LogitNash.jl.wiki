@@ -30,7 +30,7 @@ $$F_p^i(\mu, \lambda) = \mu_p^i - \lambda(U_p^i(\pi_{-p}) - U_p^{R_p}(\pi_{-p}))
 and its partial derivatives wrt. $\mu$ are
 
 ```math
-\frac{\partial F_p^i}{\partial\mu_q^j} = -\lambda\pi_q^j \left[ \left( \frac{\partial U_p^i}{\partial\pi_q^j} - \frac{\partial U_p^{R_p}}{\partial\pi_q^j} \right) - \sum_{k=1}^{D_q} \left( \frac{\partial U_p^i}{\partial\pi_q^k} - \frac{\partial U_p^{R_p}}{\partial\pi_q^k} \right)\pi_q^k \right]
+\frac{\partial F_p^i}{\partial\mu_q^j} = -\lambda\pi_q^j \left[ \left( \frac{\partial U_p^i}{\partial\pi_q^j} - \frac{\partial U_p^{R_p}}{\partial\pi_q^j} \right) - \left(U_p^i(\pi_{-p}) - U_p^{R_p}(\pi_{-p})\right) \right]
 ```
 
 when $p\neq q$, or the identity matrix otherwise; while wrt. $t$ the formula is
@@ -81,8 +81,3 @@ The newton corrections $\mu \gets \mu + \Delta\mu$, $t \gets t + \Delta t$ are g
 2. Path jumping is prevented using a determinant check. The sign should be invariant along a smooth path segment, however we still have to be able to cross bifurcations which are inevitably present in many famous traditional games. Forcing the determinant to maintain orientation will stall progress. An angular distance check is ineffective for detecting jumps. For example, when the path follows an $\Omega$ shaped section, we can go around the first tight bend, gain speed on the smooth arc and then jump across. The determinant will flip as we are now tracking backwards, but the angular distance may be arbitrarily small as the point on the backwards path may even come directly from the predictor.
 3. The step size must remain unbounded as we need to reach a precision of $10^6$ quickly. Forcing $\Delta s \leq 1$ might solve one in a million particularly evil *logit* paths, but at the cost of unnecessarily increasing the number of iterations $1000\times$ for the rest.
 4. Using a stale or approximate Jacobians for predictions is unacceptable in general. Paths occasionally contain extremely tight bends. Especially when the tight bend is in the $t$ variable very near zero, stale tangents can be disastrous.
-
-
-
-
-
