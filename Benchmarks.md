@@ -1,5 +1,5 @@
 
-*LogitNash.jl* implements the same quantal response continuation as the current SOTA `gambit-logit`, but tries to improve on the speed and stability of. A representative slate of 22 distributions from GAMUT for six-player five-action games is shown below.
+*LogitNash.jl* implements the same quantal response continuation as the current SOTA `gambit-logit`, but tries to improve on the speed and stability of. A representative slate of 22 distributions from GAMUT is shown below.
 
 <img width="768" height="614" alt="Single-thread race-to-lambda" src="https://github.com/user-attachments/assets/a2dc85c2-4ee5-478c-a305-9d619c036737" />
 
