@@ -12,7 +12,7 @@ below 0.066 in ≈ 3 minutes. We solve the same in 30.8 seconds to a maximal uni
 
 ## Direct comparison against Gambit on GAMUT
 
-*LogitNash.jl* implements the same quantal response continuation as the current SOTA `gambit-logit`, but tries to improve on the speed and stability of. A representative slate of 22 distributions from GAMUT is shown below.
+*LogitNash.jl* implements the same quantal response continuation as the current SOTA `gambit-logit`, but tries to improve on the speed and stability. A representative slate of 22 distributions from GAMUT is shown below.
 
 <img width="864" height="576" alt="Screenshot 2026-10-05 at 00-37-26 gambitv17beta1_vs_gamut sep12 pdf" src="https://github.com/user-attachments/assets/41068c4c-1779-4d07-bd0f-5aadb64eeaff" />
 
