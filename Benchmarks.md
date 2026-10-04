@@ -16,13 +16,21 @@ below 0.066 in ≈ 3 minutes. We solve the same in 30.8 seconds to a maximal uni
 
 <img width="864" height="576" alt="Screenshot 2026-10-05 at 00-37-26 gambitv17beta1_vs_gamut sep12 pdf" src="https://github.com/user-attachments/assets/41068c4c-1779-4d07-bd0f-5aadb64eeaff" />
 
- - The runtimes required to reach $\lambda = 10^6$ of 100 samples from the six-player five-action each GAMUT distribution running on a single thread of *AMD EPYC 7543*. The label below each distribution shows the ratio of median runtimes.
+ - The runtimes required to reach $\lambda = 10^6$ of 100 samples from the six-player five-action each GAMUT distribution running on a single thread of *AMD EPYC 7543*. The label within each distribution shows the ratio of median runtimes.
  - Compared against the latest Gambit version 17.0.0-beta.1, which can be faster than v16 on some game classes.
  - You cannot be more fair than to run a comparison based on the rules of the competitor. This benchmark was specified by Turocy (2005, Section 5 Table 3) and Nudelman et al. (2004, Experimental Results: Fig. 3 and 4). Everything is run with default settings unless stated otherwise.
 
 Note that this is not a direct port of `gambit-logit`. The path following algorithm, as well as the profile encoding is different. Compare the path tracing behavior on the game of Bach or Stravinsky:
 
 <img width="793" height="376" alt="Screenshot 2026-10-05 at 00-48-40 stability pdf" src="https://github.com/user-attachments/assets/4422ff83-b961-4085-831a-92780d0ffb75" />
+
+## Precision
+Our new re-parametrization also makes it possible to reach more precise equilibria
+
+<img width="793" height="258" alt="Screenshot 2026-10-05 at 01-36-24 eps fails pdf" src="https://github.com/user-attachments/assets/a1928c83-6836-4682-a008-a1866cf2c0f1" />
+
+
+- Estimated ratio of unsuccessful solves depending on the desired maximum deviation incentive for 6 player 5 action *RandomGames* over 100 samples. Since Gambit always reports finding a Nash equilibrium even in case of failures, and we see no numerical reason why `gambit-logit` could not reach high precisions using its parametrization after extremely long solves, the plot instead estimates the success ratio using as the number of solves that did not complete within 100 seconds.}
 
 In my experience, *gambit-logit* is the fastest and most repeatable solver out there, and is still under active development (last commit was 5 days ago). BaB methods unfortunately do not scale well on this problem and have extremely multimodal runtimes leading to frequent timeouts for moderately-sized games. It is also still the go-to comparison e.g. Ganzfried (2025), Fischer and Gupte (2023), and even the approximate solver Gemp et al. (2022) to name but a very few.
 
