@@ -32,9 +32,10 @@ Our new re-parametrization also makes it possible to reach more precise equilibr
 
 - Estimated ratio of unsuccessful solves depending on the desired maximum deviation incentive for 6 player 5 action *RandomGames* over 100 samples. Since Gambit always reports finding a Nash equilibrium even in case of failures, and we see no numerical reason why `gambit-logit` could not reach high precisions using its parametrization after extremely long solves, the plot instead estimates the success ratio using as the number of solves that did not complete within 100 seconds.}
 
-In my experience, *gambit-logit* is the fastest and most repeatable solver out there, and is still under active development (last commit was 5 days ago). BaB methods unfortunately do not scale well on this problem and have extremely multimodal runtimes leading to frequent timeouts for moderately-sized games. It is also still the go-to comparison e.g. Ganzfried (2025), Fischer and Gupte (2023), and even the approximate solver Gemp et al. (2022) to name but a very few.
 
 ## Comparison on two-player games
+
+In my experience, *gambit-logit* is the fastest and most repeatable solver out there, and is still under active development (last commit was a few days ago). BaB methods unfortunately do not scale well on this problem and have extremely multimodal runtimes leading to frequent timeouts for moderately-sized games. It is also still the go-to comparison e.g. Ganzfried (2025), Fischer and Gupte (2023), and even the approximate solver Gemp et al. (2022) to name but a very few.
 
 Compare the logit algorithms vs. the bilinear feasibility model of Fischer and Gupte (2023) on two-player games as the number of actions increases
 
