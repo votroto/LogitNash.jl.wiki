@@ -50,6 +50,19 @@ Compare the logit algorithms vs. the bilinear feasibility model of Fischer and G
 
  - Comparison of the runtimes and final gaps of the solution between the early-terminated branch and bound method of Cerny et al. and our implementation. We plot the runtimes required to solve each one of 50 samples from the six-player five-action each GAMUT distribution running on AMD Ryzen 7 PRO 5850U using KNITRO 16 and Gurobi 13. The label within each distribution shows the ratio of median runtimes. Only the sum of solver runtimes without modeling overhead are reported for the sBaB-e method. Rather than trying to control for the final Nash equilibrium gap (maximal deviation incentive) of the solution of the NLP, which tends to be coupled to the rest of the programs constraints and hence changes the solution process, we matched the actual median gap instead.
 
+## Current Bottleneck
+
+The current bottleneck is the poor cache utilization pattern of the inner loops of the derivatives implementation (The derivatives account for almost 60% of the runtime for 6-player 5-action games). While my 5850U CPU does not support enough performance counters to confirm this, thanks to MetaCentrum, we were able to run the our benchmarks on a variety of CPUs. We would expect the improved cache architecture of Zen 5 to improve the runtime, while Zen 4 should remain roughly equivalent to Zen 3. The times for Blotto are listed below. We set the stopping condition to a maximum relative incentive of `1e-6` resulting in the following runtimes (one sample each, f32 encoded utilities, LogitNash.jl v0.2.7, the Xeon is listed by mistake :stuck_out_tongue: ):
+
+```
+ 8.6 seconds AMD EPYC 9555
+13.1 seconds AMD EPYC 9554
+13.4 seconds AMD Ryzen 7 PRO 5850U
+33.3 seconds Intel Xeon CPU E5-2650 v4 @ 2.20GHz
+```
+
+ > Computational resources were provided by the e-INFRA CZ project (ID:90254), supported by the Ministry of Education, Youth and Sports of the Czech Republic.
+
 
 ## References
  - Ganzfried, S. (2025). Fast Complete Algorithm for Multiplayer Nash Equilibrium. In: Sinha, A., Fu, J., Zhu, Q., Zhang, T. (eds) Decision and Game Theory for Security. GameSec 2024. Lecture Notes in Computer Science, vol 14908. Springer, Cham. https://doi.org/10.1007/978-3-031-74835-6_6
