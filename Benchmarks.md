@@ -14,7 +14,7 @@ below 0.066 in ≈ 3 minutes. We solve the same in 30.8 seconds to a maximal uni
 
 *LogitNash.jl* implements the same quantal response continuation as the current SOTA `gambit-logit`, but tries to improve on the speed and stability. A representative slate of 22 distributions from GAMUT is shown below.
 
-<img width="864" height="576" alt="Screenshot 2026-10-05 at 00-37-26 gambitv17beta1_vs_gamut sep12 pdf" src="https://github.com/user-attachments/assets/41068c4c-1779-4d07-bd0f-5aadb64eeaff" />
+<img width="864" alt="Screenshot 2026-10-05 at 00-37-26 gambitv17beta1_vs_gamut sep12 pdf" src="https://github.com/user-attachments/assets/41068c4c-1779-4d07-bd0f-5aadb64eeaff" />
 
  - The runtimes required to reach $\lambda = 10^6$ of 100 samples from the six-player five-action each GAMUT distribution running on a single thread of *AMD EPYC 7543*. The label within each distribution shows the ratio of median runtimes.
  - Compared against the latest Gambit version 17.0.0-beta.1, which can be faster than v16 on some game classes.
@@ -22,12 +22,12 @@ below 0.066 in ≈ 3 minutes. We solve the same in 30.8 seconds to a maximal uni
 
 Note that this is not a direct port of `gambit-logit`. The path following algorithm, as well as the profile encoding is different. Compare the path tracing behavior on the game of Bach or Stravinsky:
 
-<img width="793" height="376" alt="Screenshot 2026-10-05 at 00-48-40 stability pdf" src="https://github.com/user-attachments/assets/4422ff83-b961-4085-831a-92780d0ffb75" />
+<img width="793" alt="Screenshot 2026-10-05 at 00-48-40 stability pdf" src="https://github.com/user-attachments/assets/4422ff83-b961-4085-831a-92780d0ffb75" />
 
 ## Precision
 Our new re-parametrization also makes it possible to reach more precise equilibria
 
-<img width="793" height="258" alt="Screenshot 2026-10-05 at 01-36-24 eps fails pdf" src="https://github.com/user-attachments/assets/a1928c83-6836-4682-a008-a1866cf2c0f1" />
+<img width="793" alt="Screenshot 2026-10-05 at 01-36-24 eps fails pdf" src="https://github.com/user-attachments/assets/a1928c83-6836-4682-a008-a1866cf2c0f1" />
 
 
 - Estimated ratio of unsuccessful solves depending on the desired maximum deviation incentive for 6 player 5 action *RandomGames* over 100 samples. Since Gambit always reports finding a Nash equilibrium even in case of failures, and we see no numerical reason why `gambit-logit` could not reach high precisions using its parametrization after extremely long solves, the plot instead estimates the success ratio using as the number of solves that did not complete within 100 seconds.}
@@ -39,14 +39,14 @@ In my experience, *gambit-logit* is the fastest and most repeatable solver out t
 
 Compare the logit algorithms vs. the bilinear feasibility model of Fischer and Gupte (2023) on two-player games as the number of actions increases
 
-<img width="793" height="800" alt="Screenshot 2026-10-05 at 00-48-35 time gap fail pdf" src="https://github.com/user-attachments/assets/93ed9bd0-e807-4b88-87a8-e5572e65cf6d" />
+<img width="793" alt="Screenshot 2026-10-05 at 00-48-35 time gap fail pdf" src="https://github.com/user-attachments/assets/93ed9bd0-e807-4b88-87a8-e5572e65cf6d" />
 
 - Experiments executed on AMD Ryzen 7 PRO 5850U using Gurobi~13 and Gambit 16 (latest).
 
 ## Comparison against Cerny at al. (2026)
 
-<img width="864" height="576" alt="Screenshot 2026-10-05 at 00-30-37 cerny partial 1790627183_vs_logitnash local eps1e9 pdf" src="https://github.com/user-attachments/assets/51868504-f51a-4803-b21a-09136d853ada" />
-<img width="864" height="432" alt="Screenshot 2026-10-05 at 00-30-30 cerny partial 1790627183_vseps_logitnash local eps1e9 pdf" src="https://github.com/user-attachments/assets/6b9db20f-84f2-425c-b6c6-7aab1153ac0a" />
+<img width="864" alt="Screenshot 2026-10-05 at 00-30-37 cerny partial 1790627183_vs_logitnash local eps1e9 pdf" src="https://github.com/user-attachments/assets/51868504-f51a-4803-b21a-09136d853ada" />
+<img width="864" alt="Screenshot 2026-10-05 at 00-30-30 cerny partial 1790627183_vseps_logitnash local eps1e9 pdf" src="https://github.com/user-attachments/assets/6b9db20f-84f2-425c-b6c6-7aab1153ac0a" />
 
  - Comparison of the runtimes and final gaps of the solution between the early-terminated branch and bound method of Cerny et al. and our implementation. We plot the runtimes required to solve each one of 50 samples from the six-player five-action each GAMUT distribution running on AMD Ryzen 7 PRO 5850U using KNITRO 16 and Gurobi 13. The label within each distribution shows the ratio of median runtimes. Only the sum of solver runtimes without modeling overhead are reported for the sBaB-e method. Rather than trying to control for the final Nash equilibrium gap (maximal deviation incentive) of the solution of the NLP, which tends to be coupled to the rest of the programs constraints and hence changes the solution process, we matched the actual median gap instead.
 
